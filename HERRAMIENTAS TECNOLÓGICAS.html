@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Robótica - Casa Abierta</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#050b14;
+    color:white;
+}
+
+/* ===== BARRA DE NAVEGACIÓN ===== */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(5,11,20,0.92);
+    padding:15px;
+    text-align:center;
+    z-index:1000;
+    border-bottom:1px solid #1b7895;
+}
+
+nav a{
+    color:#d9f8ff;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#31e6ff;
+}
+
+/* ===== INICIO ===== */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:80px 20px;
+
+    background:
+    radial-gradient(circle at center,#12445a 0%,#07121f 45%,#02050a 100%);
+}
+
+.robot{
+    font-size:110px;
+    animation:flotar 3s infinite ease-in-out;
+}
+
+@keyframes flotar{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-18px);
+    }
+}
+
+.hero h1{
+    font-size:70px;
+    margin:20px 0;
+}
+
+.hero h1 span{
+    color:#32e6ff;
+}
+
+.hero p{
+    max-width:800px;
+    margin:auto;
+    font-size:21px;
+    color:#b9d8e5;
+}
+
+.boton{
+    display:inline-block;
+    margin-top:30px;
+    padding:15px 30px;
+    border-radius:30px;
+    background:#32e6ff;
+    color:#031018;
+    font-weight:bold;
+    text-decoration:none;
+}
+
+/* ===== SECCIONES ===== */
+
+section{
+    padding:90px 7%;
+}
+
+.titulo{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.titulo h2{
+    font-size:42px;
+    color:#32e6ff;
+}
+
+.titulo p{
+    color:#9bb6c4;
+    margin-top:10px;
+}
+
+/* ===== TARJETAS ===== */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:#0b1928;
+    padding:30px;
+    border-radius:20px;
+    border:1px solid #17465b;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#32e6ff;
+    box-shadow:0 10px 30px rgba(50,230,255,.15);
+}
+
+.card .icon{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.card h3{
+    color:#32e6ff;
+    margin-bottom:10px;
+}
+
+.card p{
+    color:#b5c9d3;
+}
+
+/* ===== DESAFÍO ===== */
+
+.desafio{
+    background:#081522;
+    border:1px solid #1b5066;
+    border-radius:25px;
+    padding:40px;
+    text-align:center;
+}
+
+.pista{
+    height:220px;
+    background:#03070c;
+    border-radius:20px;
+    position:relative;
+    overflow:hidden;
+    margin:30px 0;
+}
+
+.linea{
+    position:absolute;
+    bottom:35px;
+    left:5%;
+    width:90%;
+    height:7px;
+    background:white;
+}
+
+.robot-movil{
+    position:absolute;
+    left:10%;
+    bottom:50px;
+    font-size:65px;
+    transition:0.5s;
+}
+
+.controles{
+    display:grid;
+    grid-template-columns:80px 80px 80px;
+    justify-content:center;
+    gap:10px;
+}
+
+.controles button{
+    height:60px;
+    border:none;
+    border-radius:15px;
+    background:#12334a;
+    color:white;
+    font-size:25px;
+    cursor:pointer;
+}
+
+.controles button:hover{
+    background:#1b7895;
+}
+
+.parar{
+    background:#9d2939 !important;
+}
+
+.estado{
+    margin-top:20px;
+    color:#32e6ff;
+    font-weight:bold;
+}
+
+/* ===== SENSOR ===== */
+
+.sensor-box{
+    background:#0b1928;
+    padding:35px;
+    border-radius:20px;
+    max-width:800px;
+    margin:auto;
+    text-align:center;
+}
+
+.barra{
+    height:25px;
+    background:#142b3c;
+    border-radius:20px;
+    margin:20px 0;
+    overflow:hidden;
+}
+
+.progreso{
+    height:100%;
+    width:70%;
+    background:#32e6ff;
+}
+
+input{
+    width:100%;
+}
+
+/* ===== ODS ===== */
+
+.ods{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.ods-card{
+    padding:35px;
+    border-radius:20px;
+    background:#0b1928;
+    border:1px solid #17465b;
+}
+
+.ods-card h3{
+    font-size:28px;
+    color:#32e6ff;
+    margin-bottom:15px;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+    text-align:center;
+    padding:40px;
+    background:#02060b;
+    border-top:1px solid #173c4e;
+    color:#8ca8b5;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:700px){
+
+    .hero h1{
+        font-size:45px;
+    }
+
+    .robot{
+        font-size:80px;
+    }
+
+    nav a{
+        margin:5px;
+        font-size:12px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ================= NAV ================= -->
+
+<nav>
+
+<a href="#inicio">Inicio</a>
+<a href="#proyectos">Proyectos</a>
+<a href="#desafio">Desafío</a>
+<a href="#sensor">Sensores</a>
+<a href="#ods">ODS</a>
+
+</nav>
+
+
+<!-- ================= INICIO ================= -->
+
+<section class="hero" id="inicio">
+
+<div>
+
+<div class="robot">🤖</div>
+
+<h1>
+ROBÓTICA
+<span>2026</span>
+</h1>
+
+<p>
+
+<strong>
+Tecnología para un mundo sostenible
+</strong>
+
+<br><br>
+
+Descubre cómo la programación, la electrónica,
+la automatización y la inteligencia artificial
+nos permiten construir soluciones para el futuro.
+
+</p>
+
+<a class="boton" href="#proyectos">
+EXPLORAR PROYECTOS
+</a>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= PROYECTOS ================= -->
+
+<section id="proyectos">
+
+<div class="titulo">
+
+<h2>🤖 NUESTROS PROYECTOS</h2>
+
+<p>
+Conoce algunos de los proyectos desarrollados
+por nuestros estudiantes.
+</p>
+
+</div>
+
+
+<div class="grid">
+
+
+<div class="card">
+
+<div class="icon">🚗</div>
+
+<h3>Robot Seguidor de Línea</h3>
+
+<p>
+Robot equipado con sensores infrarrojos
+que detectan una trayectoria y permiten
+seguir automáticamente una línea.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">⚽</div>
+
+<h3>Robot Soccer</h3>
+
+<p>
+Un robot diseñado para desplazarse,
+controlarse y participar en desafíos
+relacionados con el fútbol robótico.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🦾</div>
+
+<h3>Brazo Robótico</h3>
+
+<p>
+Utiliza servomotores para controlar
+diferentes movimientos y demostrar
+los principios de la automatización.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🪖</div>
+
+<h3>Casco Robótico</h3>
+
+<p>
+Proyecto inspirado en Iron Man utilizando
+servomotores, iluminación y programación.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">📡</div>
+
+<h3>Robot Evita Obstáculos</h3>
+
+<p>
+Utiliza un sensor ultrasónico para detectar
+objetos y tomar decisiones de movimiento.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">💡</div>
+
+<h3>Automatización</h3>
+
+<p>
+La programación permite que los sistemas
+detecten situaciones y ejecuten acciones
+automáticamente.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- ================= DESAFÍO ================= -->
+
+<section id="desafio">
+
+<div class="titulo">
+
+<h2>🧠 DESAFÍO ROBÓTICO</h2>
+
+<p>
+¡Ahora tú puedes controlar el robot!
+</p>
+
+</div>
+
+
+<div class="desafio">
+
+<h3>
+Programa los movimientos del robot
+</h3>
+
+<div class="pista">
+
+<div class="linea"></div>
+
+<div class="robot-movil" id="robot">
+🤖
+</div>
+
+</div>
+
+
+<div class="controles">
+
+<div></div>
+
+<button onclick="arriba()">
+⬆️
+</button>
+
+<div></div>
+
+
+<button onclick="izquierda()">
+⬅️
+</button>
+
+<button class="parar" onclick="reiniciar()">
+⏹️
+</button>
+
+<button onclick="derecha()">
+➡️
+</button>
+
+
+<div></div>
+
+<button onclick="abajo()">
+⬇️
+</button>
+
+<div></div>
+
+</div>
+
+
+<div class="estado" id="estado">
+
+Esperando instrucciones...
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= SENSOR ================= -->
+
+<section id="sensor">
+
+<div class="titulo">
+
+<h2>📡 SENSOR ULTRASÓNICO</h2>
+
+<p>
+Simula cómo un robot detecta la distancia
+de un objeto.
+</p>
+
+</div>
+
+
+<div class="sensor-box">
+
+<h3>
+
+Distancia:
+
+<span id="distancia">
+70
+</span>
+
+cm
+
+</h3>
+
+
+<div class="barra">
+
+<div class="progreso" id="progreso"></div>
+
+</div>
+
+
+<input
+type="range"
+min="5"
+max="100"
+value="70"
+oninput="cambiarSensor(this.value)"
+>
+
+
+<div class="estado" id="sensorEstado">
+
+🟢 CAMINO LIBRE
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<!-- ================= ODS ================= -->
+
+<section id="ods">
+
+<div class="titulo">
+
+<h2>🌱 ROBÓTICA Y SOSTENIBILIDAD</h2>
+
+<p>
+La tecnología puede ayudarnos a construir
+un futuro mejor.
+</p>
+
+</div>
+
+
+<div class="ods">
+
+
+<div class="ods-card">
+
+<h3>
+⚡ ODS 7
+</h3>
+
+<h4>
+Energía asequible y no contaminante
+</h4>
+
+<br>
+
+<p>
+
+La tecnología permite desarrollar
+sistemas más eficientes y buscar nuevas
+formas de aprovechar la energía.
+
+</p>
+
+</div>
+
+
+<div class="ods-card">
+
+<h3>
+🏭 ODS 9
+</h3>
+
+<h4>
+Industria, innovación e infraestructura
+</h4>
+
+<br>
+
+<p>
+
+La robótica y la programación impulsan
+la innovación y preparan a las nuevas
+generaciones para los desafíos tecnológicos.
+
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- ================= APRENDIZAJES ================= -->
+
+<section>
+
+<div class="titulo">
+
+<h2>💻 ¿QUÉ APRENDEMOS?</h2>
+
+</div>
+
+
+<div class="grid">
+
+
+<div class="card">
+
+<div class="icon">🧩</div>
+
+<h3>Programación</h3>
+
+<p>
+Convertimos ideas en instrucciones
+que una computadora o robot puede ejecutar.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🔌</div>
+
+<h3>Electrónica</h3>
+
+<p>
+Conectamos sensores, motores, luces
+y controladores para crear sistemas.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🎯</div>
+
+<h3>Resolución de problemas</h3>
+
+<p>
+Probamos, encontramos errores,
+corregimos y volvemos a probar.
+</p>
+
+</div>
+
+
+<div class="card">
+
+<div class="icon">🚀</div>
+
+<h3>Innovación</h3>
+
+<p>
+Utilizamos nuestra creatividad para
+diseñar soluciones a problemas reales.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<strong>
+CASA ABIERTA DE ROBÓTICA
+</strong>
+
+<br><br>
+
+Tecnología para un mundo sostenible
+
+<br>
+
+Área de TIC
+
+<br><br>
+
+Unidad Educativa de Fuerzas Armadas
+Colegio Militar N.° 7
+“Grad. Miguel Iturralde”
+
+</footer>
+
+
+
+<script>
+
+/* ===== ROBOT ===== */
+
+let posicionX = 10;
+let posicionY = 50;
+
+const robot =
+document.getElementById("robot");
+
+function actualizar(){
+
+robot.style.left =
+posicionX + "%";
+
+robot.style.bottom =
+posicionY + "px";
+
+}
+
+
+function derecha(){
+
+posicionX += 8;
+
+if(posicionX > 85)
+posicionX = 85;
+
+actualizar();
+
+document.getElementById("estado")
+.innerHTML =
+"➡️ El robot avanzó hacia la derecha.";
+
+}
+
+
+function izquierda(){
+
+posicionX -= 8;
+
+if(posicionX < 5)
+posicionX = 5;
+
+actualizar();
+
+document.getElementById("estado")
+.innerHTML =
+"⬅️ El robot avanzó hacia la izquierda.";
+
+}
+
+
+function arriba(){
+
+posicionY += 25;
+
+if(posicionY > 140)
+posicionY = 140;
+
+actualizar();
+
+document.getElementById("estado")
+.innerHTML =
+"⬆️ El robot se movió hacia adelante.";
+
+}
+
+
+function abajo(){
+
+posicionY -= 25;
+
+if(posicionY < 50)
+posicionY = 50;
+
+actualizar();
+
+document.getElementById("estado")
+.innerHTML =
+"⬇️ El robot retrocedió.";
+
+}
+
+
+function reiniciar(){
+
+posicionX = 10;
+posicionY = 50;
+
+actualizar();
+
+document.getElementById("estado")
+.innerHTML =
+"⏹️ Robot detenido.";
+
+}
+
+
+/* ===== SENSOR ===== */
+
+function cambiarSensor(valor){
+
+document.getElementById("distancia")
+.innerHTML = valor;
+
+document.getElementById("progreso")
+.style.width = valor + "%";
+
+
+let mensaje =
+document.getElementById("sensorEstado");
+
+
+if(valor <= 20){
+
+mensaje.innerHTML =
+"🔴 ¡OBSTÁCULO DETECTADO!";
+
+}
+
+else if(valor <= 40){
+
+mensaje.innerHTML =
+"🟡 PRECAUCIÓN: OBJETO CERCANO";
+
+}
+
+else{
+
+mensaje.innerHTML =
+"🟢 CAMINO LIBRE";
+
+}
+
+}
+
+</script>
+
+
+</body>
+</html>
